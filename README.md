@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lambdata — Site Vitrine Premium
+
+Infrastructure Souveraine Africaine de Données pour l'IA.
+
+## Stack
+
+- **Next.js 15** (App Router, Turbopack)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion** — UI animations, stagger, hover
+- **GSAP + ScrollTrigger** — scroll reveals, counters, timelines
+- **Lenis** — smooth scrolling
+- **Three.js + React Three Fiber** — 3D Africa globe, particles
+- **D3.js** — dataset visualizations
+- **shadcn/ui** — composants UI
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Description |
+|-------|-------------|
+| `/` | Homepage premium avec toutes les sections |
+| `/about` | Mission et valeurs |
+| `/platform` | Plateforme et modules |
+| `/datasets` | Visualisation datasets |
+| `/research` | Recherche, API, benchmarks |
+| `/community` | Contributeurs et leaderboard |
+| `/partners` | Partenariats enterprise |
+| `/contact` | Contact |
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # Routes Next.js
+├── components/
+│   ├── animations/         # ScrollReveal, TextReveal, GlowCard, Counter
+│   ├── layout/             # Navbar, Footer, PageHero, SiteShell
+│   ├── providers/          # Lenis smooth scroll
+│   ├── sections/home/      # Sections homepage
+│   ├── three/              # R3F globe, particle field
+│   └── ui/                 # shadcn components
+├── hooks/                  # reduced motion, mouse position
+└── lib/                    # constants, metadata, utils
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design System
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Token | Value |
+|-------|-------|
+| Noir | `#050505` |
+| Émeraude | `#00C896` |
+| Orange | `#FF8A00` |
+| Gold | `#F5B700` |
+| Violet IA | `#7B61FF` |
 
-## Deploy on Vercel
+**Typographies:** Inter (body), Space Grotesk (headings)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Performance
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Dynamic imports pour Three.js (no SSR)
+- `prefers-reduced-motion` support
+- GPU-accelerated transforms
+- Lazy canvas particles
+
+## Deploy
+
+```bash
+npm run build
+npm run start
+```
+
+Deploy on [Vercel](https://vercel.com) for optimal Next.js performance.
+
+## License
+
+Proprietary — Lambdata © 2026
